@@ -1,0 +1,65 @@
+tools:
+  - name: search_pirate_nation_assets
+    description: Search a Pirate Nation collection for reusable game art.
+    source_file: scripts/search_pirate_nation_assets.py
+    execution: sync
+    affinity: any
+    timeout_hint_secs: 30
+    enforce_thread_affinity: true
+    annotations:
+      read_only_hint: true
+      idempotent_hint: true
+      open_world_hint: true
+    input_schema:
+      type: object
+      required: [collection]
+      properties:
+        collection:
+          type: string
+          enum: [combat-cards, founders-pirate-nft, voxel-game-assets, logos]
+        query:
+          type: string
+          default: ""
+        formats:
+          type: array
+          items: {type: string}
+        limit:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+    output_schema: {type: object}
+    call_examples:
+      - arguments: {collection: voxel-game-assets, query: ship, formats: [gltf, fbx], limit: 20}
+        note: Find ship models for a game demo.
+
+  - name: download_pirate_nation_asset
+    description: Download one pinned Pirate Nation asset and return a validated AssetDescriptor.
+    source_file: scripts/download_pirate_nation_asset.py
+    execution: sync
+    affinity: any
+    timeout_hint_secs: 300
+    enforce_thread_affinity: true
+    annotations:
+      read_only_hint: false
+      destructive_hint: false
+      idempotent_hint: true
+      open_world_hint: true
+    input_schema:
+      type: object
+      required: [asset_path, output_dir]
+      properties:
+        asset_path: {type: string}
+        output_dir: {type: string}
+    output_schema:
+      type: object
+      required: [asset_descriptor]
+      properties:
+        asset_descriptor:
+          type: object
+          required: [asset_id, variants, attribution]
+    call_examples:
+      - arguments:
+          asset_path: "Voxel Game Assets/Achievements /Achievement Staker/model.gltf"
+          output_dir: "C:/game-assets/pirate-nation"
+        note: Download a GLTF model without importing it.
