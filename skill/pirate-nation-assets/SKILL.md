@@ -19,5 +19,8 @@ metadata:
 Use this skill to find and download CC0 artwork from Pirate Nation's public art
 archive. Search within one collection to keep GitHub API requests bounded.
 
-`download_pirate_nation_asset` returns an `asset_descriptor`. Pass it unchanged
-to an engine or DCC import skill. This provider does not modify scenes or projects.
+`download_pirate_nation_asset` returns an `asset_descriptor`. It writes the
+asset's basename into `output_dir` and can overwrite an existing file without
+prompting, despite its current non-destructive tool annotation. Choose an empty
+output directory. Pass the descriptor unchanged to an engine or DCC import
+skill. This provider does not modify scenes or projects.
