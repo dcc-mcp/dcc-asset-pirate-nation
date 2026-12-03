@@ -17,10 +17,18 @@ metadata:
 # Pirate Nation Assets
 
 Use this skill to find and download CC0 artwork from Pirate Nation's public art
-archive. Search within one collection to keep GitHub API requests bounded.
+archive. Search fetches the selected collection's recursive GitHub tree before
+filtering it. `limit` caps returned matches, not the fetched tree; check
+`context.truncated` in the direct Python result before treating results as
+complete.
 
-`download_pirate_nation_asset` returns an `asset_descriptor`. It writes the
-asset's basename into `output_dir` and can overwrite an existing file without
-prompting, despite its current non-destructive tool annotation. Choose an empty
-output directory. Pass the descriptor unchanged to an engine or DCC import
-skill. This provider does not modify scenes or projects.
+On success, the direct Python result from `download_pirate_nation_asset` stores
+the validated descriptor in `context.asset_descriptor`. The current tool
+`output_schema` requires a top-level `asset_descriptor` instead; clients or
+gateways may wrap the result further. Pass the descriptor unchanged to an engine
+or DCC import skill.
+
+The tool writes the asset's basename into `output_dir` and can overwrite an
+existing file without prompting, despite its current non-destructive tool
+annotation. A failed stream can leave a partial file; an empty result is removed.
+Choose an empty output directory. This provider does not modify scenes or projects.
