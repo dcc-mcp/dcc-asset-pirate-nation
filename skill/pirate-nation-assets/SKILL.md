@@ -18,9 +18,11 @@ metadata:
 
 Use this skill to find and download CC0 artwork from Pirate Nation's public art
 archive. Search fetches the selected collection's recursive GitHub tree before
-filtering it. `limit` caps returned matches, not the fetched tree; check
-`context.truncated` in the direct Python result before treating results as
-complete.
+filtering it. `limit` caps returned matches, not the fetched tree. In the direct
+Python result, `context.truncated` reports GitHub tree truncation only; it does
+not report whether the match limit stopped the search. If the number of results
+reaches `limit`, increase it (up to 100) or narrow the query. A truncated GitHub
+tree can omit results even for a narrower query.
 
 On success, the direct Python result from `download_pirate_nation_asset` stores
 the validated descriptor in `context.asset_descriptor`. The current tool
